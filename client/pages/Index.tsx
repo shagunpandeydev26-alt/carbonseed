@@ -195,7 +195,7 @@ export default function Index() {
           <div style={{
             width: '100%',
             maxWidth: '300px',
-            aspect Ratio: '9/16',
+            aspectRatio: '9/16',
             margin: '0 auto',
             backgroundColor: 'black',
             border: '8px solid black',
