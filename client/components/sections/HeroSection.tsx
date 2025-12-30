@@ -1,17 +1,25 @@
 import { useEffect, useRef, useState } from 'react';
-import { useScrollProgress } from '@/hooks/useScrollProgress';
 
 export const HeroSection = () => {
   const containerRef = useRef<HTMLDivElement>(null);
-  const { progress } = useScrollProgress();
-  const [visibleTexts, setVisibleTexts] = useState<number[]>([]);
+  const [progress, setProgress] = useState(0);
+  const [visibleTexts, setVisibleTexts] = useState<number[]>([0]);
 
   useEffect(() => {
-    // Progress stages for sequential text reveal
-    // 0.0-0.3: Show text 1
-    // 0.3-0.6: Show text 2
-    // 0.6-0.9: Show text 3
-    // 0.9-1.0: Show CTA
+    const handleScroll = () => {
+      if (typeof window === 'undefined') return;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollPercent = docHeight > 0 ? window.scrollY / docHeight : 0;
+      setProgress(Math.max(0, Math.min(1, scrollPercent)));
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => {
     const visible = [];
     if (progress > 0.05) visible.push(0);
     if (progress > 0.35) visible.push(1);
