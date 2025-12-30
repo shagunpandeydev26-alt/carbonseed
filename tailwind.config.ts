@@ -12,6 +12,9 @@ export default {
         "2xl": "1400px",
       },
     },
+    fontFamily: {
+      sans: ["Inter", "system-ui", "-apple-system", "sans-serif"],
+    },
     extend: {
       colors: {
         border: "hsl(var(--border))",
@@ -57,6 +60,12 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+        // Industrial color palette
+        amber: "hsl(var(--amber))",
+        "industrial-blue": "hsl(var(--industrial-blue))",
+        "industrial-green": "hsl(var(--industrial-green))",
+        "industrial-red": "hsl(var(--industrial-red))",
+        graphite: "hsl(var(--graphite))",
       },
       borderRadius: {
         lg: "var(--radius)",
