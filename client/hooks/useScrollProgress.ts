@@ -1,39 +1,36 @@
-import { useEffect, useRef, useState, useCallback } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 interface ScrollProgress {
-  progress: number; // 0 to 1 within element viewport
+  progress: number; // 0 to 1 of total document height
   isInView: boolean;
   scrollY: number;
+  ref?: React.RefObject<HTMLDivElement>;
 }
 
-export const useScrollProgress = (): ScrollProgress => {
+export const useScrollProgress = (elementRef?: React.RefObject<HTMLDivElement>): ScrollProgress => {
   const [progress, setProgress] = useState(0);
   const [isInView, setIsInView] = useState(false);
   const [scrollY, setScrollY] = useState(0);
-  const elementRef = useRef<HTMLDivElement>(null);
-
-  const handleScroll = useCallback(() => {
-    if (typeof window === 'undefined' || !elementRef.current) return;
-
-    const element = elementRef.current;
-    const rect = element.getBoundingClientRect();
-    const elementTop = rect.top;
-    const elementHeight = rect.height;
-    const windowHeight = window.innerHeight;
-
-    // Calculate progress (0 to 1)
-    const startTrigger = windowHeight;
-    const endTrigger = -elementHeight;
-    const rawProgress = (startTrigger - elementTop) / (startTrigger - endTrigger);
-    const clampedProgress = Math.max(0, Math.min(1, rawProgress));
-
-    setProgress(clampedProgress);
-    setIsInView(elementTop < windowHeight && elementTop + elementHeight > 0);
-    setScrollY(window.scrollY);
-  }, []);
+  const internalRef = useRef<HTMLDivElement>(null);
+  const ref = elementRef || internalRef;
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
+
+    const handleScroll = () => {
+      const currentScroll = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollPercent = docHeight > 0 ? currentScroll / docHeight : 0;
+
+      setProgress(Math.max(0, Math.min(1, scrollPercent)));
+      setScrollY(currentScroll);
+
+      // Check if ref is in view
+      if (ref.current) {
+        const rect = ref.current.getBoundingClientRect();
+        setIsInView(rect.top < window.innerHeight && rect.bottom > 0);
+      }
+    };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll(); // Initial call
@@ -41,9 +38,9 @@ export const useScrollProgress = (): ScrollProgress => {
     return () => {
       window.removeEventListener('scroll', handleScroll);
     };
-  }, [handleScroll]);
+  }, [ref]);
 
-  return { progress, isInView, scrollY };
+  return { progress, isInView, scrollY, ref };
 };
 
 export const useScrollRef = () => {
