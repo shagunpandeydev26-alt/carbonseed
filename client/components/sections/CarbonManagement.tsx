@@ -1,5 +1,5 @@
-import { useRef } from 'react';
-import { useScrollProgress } from '@/hooks/useScrollProgress';
+import { useRef } from "react";
+import { useScrollProgress } from "@/hooks/useScrollProgress";
 
 export const CarbonManagement = () => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -12,7 +12,8 @@ export const CarbonManagement = () => {
 
   const baselineCarbon = 250; // kg CO2
   const currentCarbon = Math.max(150, 250 - progress * 85);
-  const carbonReduction = ((baselineCarbon - currentCarbon) / baselineCarbon) * 100;
+  const carbonReduction =
+    ((baselineCarbon - currentCarbon) / baselineCarbon) * 100;
 
   const costPerHour = 45;
   const hoursSaved = fuelSavings * 2.5;
@@ -42,7 +43,8 @@ export const CarbonManagement = () => {
         {/* Main heading */}
         <div className="w-full text-center mb-4">
           <h2 className="text-4xl md:text-5xl font-bold text-white leading-tight">
-            Management & <span className="text-amber-400">Carbon Intelligence</span>
+            Management &{" "}
+            <span className="text-amber-400">Carbon Intelligence</span>
           </h2>
           <p className="text-lg text-[#888888] mt-4">
             Carbon is not estimated. It is calculated from physics.
@@ -54,8 +56,12 @@ export const CarbonManagement = () => {
           {/* Fuel usage chart */}
           <div className="flex flex-col">
             <div className="mb-6">
-              <h3 className="text-xl md:text-2xl font-bold text-white mb-2">Fuel Usage Stabilization</h3>
-              <p className="text-[#888888]">Daily fuel consumption normalized</p>
+              <h3 className="text-xl md:text-2xl font-bold text-white mb-2">
+                Fuel Usage Stabilization
+              </h3>
+              <p className="text-[#888888]">
+                Daily fuel consumption normalized
+              </p>
             </div>
 
             <div className="flex-1 bg-gradient-to-br from-[#1a1410] to-[#0d0a07] border border-[#333333] rounded-lg p-6 md:p-8">
@@ -66,7 +72,13 @@ export const CarbonManagement = () => {
                 preserveAspectRatio="xMidYMid meet"
               >
                 <defs>
-                  <linearGradient id="fuelGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <linearGradient
+                    id="fuelGradient"
+                    x1="0%"
+                    y1="0%"
+                    x2="0%"
+                    y2="100%"
+                  >
                     <stop offset="0%" stopColor="rgba(200, 100, 50, 0.3)" />
                     <stop offset="100%" stopColor="rgba(200, 100, 50, 0)" />
                   </linearGradient>
@@ -128,13 +140,17 @@ export const CarbonManagement = () => {
                   <div className="text-2xl md:text-3xl font-bold text-amber-400">
                     {currentFuel.toFixed(0)}%
                   </div>
-                  <div className="text-xs md:text-sm text-[#888888] uppercase tracking-widest mt-1">Current</div>
+                  <div className="text-xs md:text-sm text-[#888888] uppercase tracking-widest mt-1">
+                    Current
+                  </div>
                 </div>
                 <div>
                   <div className="text-2xl md:text-3xl font-bold text-green-500">
                     {fuelSavings.toFixed(1)}%
                   </div>
-                  <div className="text-xs md:text-sm text-[#888888] uppercase tracking-widest mt-1">Savings</div>
+                  <div className="text-xs md:text-sm text-[#888888] uppercase tracking-widest mt-1">
+                    Savings
+                  </div>
                 </div>
               </div>
             </div>
@@ -143,8 +159,12 @@ export const CarbonManagement = () => {
           {/* Carbon emissions tracking */}
           <div className="flex flex-col">
             <div className="mb-6">
-              <h3 className="text-xl md:text-2xl font-bold text-white mb-2">CO₂ Reduction</h3>
-              <p className="text-[#888888]">Calculated from physics, not estimates</p>
+              <h3 className="text-xl md:text-2xl font-bold text-white mb-2">
+                CO₂ Reduction
+              </h3>
+              <p className="text-[#888888]">
+                Calculated from physics, not estimates
+              </p>
             </div>
 
             <div className="flex-1 bg-gradient-to-br from-[#1a1410] to-[#0d0a07] border border-[#333333] rounded-lg p-6 md:p-8 flex flex-col justify-between">
@@ -172,7 +192,10 @@ export const CarbonManagement = () => {
                       strokeWidth="4"
                       strokeDasharray={`${(carbonReduction / 100) * 314} 314`}
                       strokeLinecap="round"
-                      style={{ transform: 'rotate(-90deg)', transformOrigin: '60px 60px' }}
+                      style={{
+                        transform: "rotate(-90deg)",
+                        transformOrigin: "60px 60px",
+                      }}
                     />
 
                     {/* Center text */}
@@ -193,12 +216,20 @@ export const CarbonManagement = () => {
               {/* Carbon stats */}
               <div className="space-y-3">
                 <div className="flex justify-between items-center pb-3 border-b border-[#333333]">
-                  <span className="text-[#888888]">Baseline Daily Emissions</span>
-                  <span className="font-semibold text-white">{baselineCarbon} kg CO₂</span>
+                  <span className="text-[#888888]">
+                    Baseline Daily Emissions
+                  </span>
+                  <span className="font-semibold text-white">
+                    {baselineCarbon} kg CO₂
+                  </span>
                 </div>
                 <div className="flex justify-between items-center pb-3 border-b border-[#333333]">
-                  <span className="text-[#888888]">Current Daily Emissions</span>
-                  <span className="font-semibold text-green-500">{currentCarbon.toFixed(0)} kg CO₂</span>
+                  <span className="text-[#888888]">
+                    Current Daily Emissions
+                  </span>
+                  <span className="font-semibold text-green-500">
+                    {currentCarbon.toFixed(0)} kg CO₂
+                  </span>
                 </div>
                 <div className="flex justify-between items-center pt-2">
                   <span className="text-[#888888]">Daily Reduction</span>
@@ -219,36 +250,56 @@ export const CarbonManagement = () => {
           }}
         >
           <div className="mb-6">
-            <h3 className="text-xl md:text-2xl font-bold text-white mb-2">Economic Impact</h3>
+            <h3 className="text-xl md:text-2xl font-bold text-white mb-2">
+              Economic Impact
+            </h3>
             <p className="text-[#888888]">Real savings from efficiency gains</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
             {/* Monthly savings */}
             <div>
-              <div className="text-sm text-[#888888] uppercase tracking-widest mb-3">Monthly Cost Savings</div>
+              <div className="text-sm text-[#888888] uppercase tracking-widest mb-3">
+                Monthly Cost Savings
+              </div>
               <div className="text-4xl md:text-5xl font-bold text-industrial-green">
                 ${monthlySavings.toFixed(0)}
               </div>
-              <div className="text-xs text-[#666666] mt-2">Based on {currentFuel.toFixed(0)}% fuel consumption</div>
+              <div className="text-xs text-[#666666] mt-2">
+                Based on {currentFuel.toFixed(0)}% fuel consumption
+              </div>
             </div>
 
             {/* Annual savings */}
             <div>
-              <div className="text-sm text-[#888888] uppercase tracking-widest mb-3">Annual Savings</div>
+              <div className="text-sm text-[#888888] uppercase tracking-widest mb-3">
+                Annual Savings
+              </div>
               <div className="text-4xl md:text-5xl font-bold text-amber-400">
                 ${(monthlySavings * 12).toFixed(0)}
               </div>
-              <div className="text-xs text-[#666666] mt-2">Compounded fuel recovery</div>
+              <div className="text-xs text-[#666666] mt-2">
+                Compounded fuel recovery
+              </div>
             </div>
 
             {/* Carbon offset value */}
             <div>
-              <div className="text-sm text-[#888888] uppercase tracking-widest mb-3">Annual CO₂ Offset</div>
-              <div className="text-4xl md:text-5xl font-bold text-industrial-blue">
-                {((baselineCarbon - currentCarbon) * 365 / 1000).toFixed(0)}T
+              <div className="text-sm text-[#888888] uppercase tracking-widest mb-3">
+                Annual CO₂ Offset
               </div>
-              <div className="text-xs text-[#666666] mt-2">Equivalent to {((baselineCarbon - currentCarbon) * 365 / 1000 / 4.6).toFixed(0)} trees planted</div>
+              <div className="text-4xl md:text-5xl font-bold text-industrial-blue">
+                {(((baselineCarbon - currentCarbon) * 365) / 1000).toFixed(0)}T
+              </div>
+              <div className="text-xs text-[#666666] mt-2">
+                Equivalent to{" "}
+                {(
+                  ((baselineCarbon - currentCarbon) * 365) /
+                  1000 /
+                  4.6
+                ).toFixed(0)}{" "}
+                trees planted
+              </div>
             </div>
           </div>
         </div>
@@ -256,7 +307,8 @@ export const CarbonManagement = () => {
         {/* Bottom statement */}
         <div className="w-full text-center pt-8 border-t border-[#333333]">
           <p className="text-[#888888] italic">
-            Every percentage point of efficiency gain directly reduces operational cost and environmental impact.
+            Every percentage point of efficiency gain directly reduces
+            operational cost and environmental impact.
           </p>
         </div>
       </div>

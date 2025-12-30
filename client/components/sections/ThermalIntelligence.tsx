@@ -1,5 +1,5 @@
-import { useRef } from 'react';
-import { useScrollProgress } from '@/hooks/useScrollProgress';
+import { useRef } from "react";
+import { useScrollProgress } from "@/hooks/useScrollProgress";
 
 interface Sensor {
   id: number;
@@ -9,18 +9,18 @@ interface Sensor {
 }
 
 const sensors: Sensor[] = [
-  { id: 1, x: 20, y: 30, label: 'Temperature' },
-  { id: 2, x: 80, y: 35, label: 'Pressure' },
-  { id: 3, x: 50, y: 70, label: 'Flow Rate' },
-  { id: 4, x: 30, y: 65, label: 'Composition' },
-  { id: 5, x: 70, y: 75, label: 'Combustion' },
+  { id: 1, x: 20, y: 30, label: "Temperature" },
+  { id: 2, x: 80, y: 35, label: "Pressure" },
+  { id: 3, x: 50, y: 70, label: "Flow Rate" },
+  { id: 4, x: 30, y: 65, label: "Composition" },
+  { id: 5, x: 70, y: 75, label: "Combustion" },
 ];
 
 const textLines = [
-  'Physics before prediction.',
-  'Energy balance first.',
-  'Mass flow dynamics.',
-  'Combustion logic.',
+  "Physics before prediction.",
+  "Energy balance first.",
+  "Mass flow dynamics.",
+  "Combustion logic.",
 ];
 
 export const ThermalIntelligence = () => {
@@ -35,7 +35,10 @@ export const ThermalIntelligence = () => {
   };
 
   return (
-    <div ref={containerRef} className="relative w-full min-h-screen bg-gradient-to-b from-[#1a1410] via-[#0d0a07] to-[#050302] overflow-hidden section-container">
+    <div
+      ref={containerRef}
+      className="relative w-full min-h-screen bg-gradient-to-b from-[#1a1410] via-[#0d0a07] to-[#050302] overflow-hidden section-container"
+    >
       {/* Background animated gradient */}
       <div
         className="absolute inset-0 opacity-20"
@@ -62,7 +65,13 @@ export const ThermalIntelligence = () => {
               preserveAspectRatio="xMidYMid meet"
             >
               <defs>
-                <linearGradient id="machineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <linearGradient
+                  id="machineGrad"
+                  x1="0%"
+                  y1="0%"
+                  x2="100%"
+                  y2="100%"
+                >
                   <stop offset="0%" stopColor="rgba(100,100,100,0.3)" />
                   <stop offset="100%" stopColor="rgba(50,50,50,0.5)" />
                 </linearGradient>
@@ -75,7 +84,16 @@ export const ThermalIntelligence = () => {
               </defs>
 
               {/* Central machine silhouette */}
-              <rect x="80" y="80" width="240" height="240" rx="8" fill="url(#machineGrad)" stroke="rgba(200,200,200,0.2)" strokeWidth="1" />
+              <rect
+                x="80"
+                y="80"
+                width="240"
+                height="240"
+                rx="8"
+                fill="url(#machineGrad)"
+                stroke="rgba(200,200,200,0.2)"
+                strokeWidth="1"
+              />
 
               {/* Central heat zone indicator */}
               <circle
@@ -122,7 +140,7 @@ export const ThermalIntelligence = () => {
                       cy={sensorY}
                       r={6 + sensorProgress * 4}
                       fill="none"
-                      stroke={`rgba(200,100,50,${(0.4 - sensorProgress * 0.4) * Math.max(0, 1 - (progress - delayFactor) % 1)})`}
+                      stroke={`rgba(200,100,50,${(0.4 - sensorProgress * 0.4) * Math.max(0, 1 - ((progress - delayFactor) % 1))})`}
                       strokeWidth="1"
                       opacity={sensorProgress}
                     />
@@ -175,11 +193,13 @@ export const ThermalIntelligence = () => {
             }}
           >
             <h2 className="text-4xl md:text-5xl font-bold text-white leading-tight mb-4">
-              Thermal Intelligence<br />
+              Thermal Intelligence
+              <br />
               <span className="text-amber-400">Awakens.</span>
             </h2>
             <p className="text-lg text-[#b0b0b0]">
-              Sensors attach to machines. Data flows into a unified thermal model.
+              Sensors attach to machines. Data flows into a unified thermal
+              model.
             </p>
           </div>
 
@@ -197,7 +217,8 @@ export const ThermalIntelligence = () => {
                   style={{
                     opacity,
                     transform: `translateX(${translateX}px) scaleX(${scale})`,
-                    transition: 'opacity 0.1s ease-out, transform 0.1s ease-out',
+                    transition:
+                      "opacity 0.1s ease-out, transform 0.1s ease-out",
                   }}
                 >
                   <div className="flex-shrink-0 w-1 h-12 bg-gradient-to-b from-amber-400 to-transparent rounded-full" />
@@ -219,16 +240,28 @@ export const ThermalIntelligence = () => {
           >
             <div className="grid grid-cols-3 gap-4 md:gap-6">
               <div>
-                <div className="text-3xl md:text-4xl font-bold text-amber-400">5+</div>
-                <div className="text-xs md:text-sm text-[#666666] uppercase tracking-widest mt-2">Sensor Types</div>
+                <div className="text-3xl md:text-4xl font-bold text-amber-400">
+                  5+
+                </div>
+                <div className="text-xs md:text-sm text-[#666666] uppercase tracking-widest mt-2">
+                  Sensor Types
+                </div>
               </div>
               <div>
-                <div className="text-3xl md:text-4xl font-bold text-industrial-blue">Real-time</div>
-                <div className="text-xs md:text-sm text-[#666666] uppercase tracking-widest mt-2">Data Stream</div>
+                <div className="text-3xl md:text-4xl font-bold text-industrial-blue">
+                  Real-time
+                </div>
+                <div className="text-xs md:text-sm text-[#666666] uppercase tracking-widest mt-2">
+                  Data Stream
+                </div>
               </div>
               <div>
-                <div className="text-3xl md:text-4xl font-bold text-industrial-green">1ms</div>
-                <div className="text-xs md:text-sm text-[#666666] uppercase tracking-widest mt-2">Response</div>
+                <div className="text-3xl md:text-4xl font-bold text-industrial-green">
+                  1ms
+                </div>
+                <div className="text-xs md:text-sm text-[#666666] uppercase tracking-widest mt-2">
+                  Response
+                </div>
               </div>
             </div>
           </div>

@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { useScrollProgress } from '@/hooks/useScrollProgress';
+import { useEffect, useRef, useState } from "react";
+import { useScrollProgress } from "@/hooks/useScrollProgress";
 
 interface Particle {
   id: number;
@@ -42,7 +42,10 @@ export const InvisibleProblem = () => {
   const heatLossPercent = progress * 100;
 
   return (
-    <div ref={containerRef} className="relative w-full min-h-screen bg-gradient-to-b from-[#0d0a07] via-[#050302] to-[#0d0a07] overflow-hidden section-container">
+    <div
+      ref={containerRef}
+      className="relative w-full min-h-screen bg-gradient-to-b from-[#0d0a07] via-[#050302] to-[#0d0a07] overflow-hidden section-container"
+    >
       {/* Background industrial texture */}
       <div className="absolute inset-0 opacity-5">
         <div
@@ -51,9 +54,9 @@ export const InvisibleProblem = () => {
               repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,.05) 2px, rgba(255,255,255,.05) 4px),
               repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(255,255,255,.05) 2px, rgba(255,255,255,.05) 4px)
             `,
-            backgroundSize: '20px 20px',
-            width: '100%',
-            height: '100%',
+            backgroundSize: "20px 20px",
+            width: "100%",
+            height: "100%",
           }}
         />
       </div>
@@ -69,7 +72,13 @@ export const InvisibleProblem = () => {
               preserveAspectRatio="xMidYMid meet"
             >
               <defs>
-                <linearGradient id="boilerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <linearGradient
+                  id="boilerGrad"
+                  x1="0%"
+                  y1="0%"
+                  x2="100%"
+                  y2="100%"
+                >
                   <stop offset="0%" stopColor="rgba(100,100,100,0.4)" />
                   <stop offset="100%" stopColor="rgba(50,50,50,0.6)" />
                 </linearGradient>
@@ -83,15 +92,53 @@ export const InvisibleProblem = () => {
               </defs>
 
               {/* Main boiler body */}
-              <rect x="50" y="100" width="200" height="200" rx="10" fill="url(#boilerGrad)" stroke="rgba(200,200,200,0.3)" strokeWidth="2" />
+              <rect
+                x="50"
+                y="100"
+                width="200"
+                height="200"
+                rx="10"
+                fill="url(#boilerGrad)"
+                stroke="rgba(200,200,200,0.3)"
+                strokeWidth="2"
+              />
 
               {/* Boiler pipes */}
-              <line x1="150" y1="100" x2="150" y2="50" stroke="rgba(150,150,150,0.4)" strokeWidth="8" />
-              <rect x="140" y="40" width="20" height="20" rx="3" fill="rgba(200,100,50,0.3)" />
+              <line
+                x1="150"
+                y1="100"
+                x2="150"
+                y2="50"
+                stroke="rgba(150,150,150,0.4)"
+                strokeWidth="8"
+              />
+              <rect
+                x="140"
+                y="40"
+                width="20"
+                height="20"
+                rx="3"
+                fill="rgba(200,100,50,0.3)"
+              />
 
               {/* Temperature indicator zones */}
-              <rect x="60" y="120" width="180" height="30" fill="rgba(200,100,50,0.2)" stroke="rgba(200,100,50,0.4)" strokeWidth="1" />
-              <text x="150" y="140" textAnchor="middle" fill="rgba(255,255,255,0.5)" fontSize="12" fontFamily="Inter">
+              <rect
+                x="60"
+                y="120"
+                width="180"
+                height="30"
+                fill="rgba(200,100,50,0.2)"
+                stroke="rgba(200,100,50,0.4)"
+                strokeWidth="1"
+              />
+              <text
+                x="150"
+                y="140"
+                textAnchor="middle"
+                fill="rgba(255,255,255,0.5)"
+                fontSize="12"
+                fontFamily="Inter"
+              >
                 HIGH TEMP ZONE
               </text>
 
@@ -155,7 +202,8 @@ export const InvisibleProblem = () => {
               They pay for it. Every single day.
             </p>
             <p className="text-lg text-[#888888] leading-relaxed">
-              Invisible waste disguised as normal operating costs. No visibility. No control. No recovery path.
+              Invisible waste disguised as normal operating costs. No
+              visibility. No control. No recovery path.
             </p>
           </div>
 
@@ -164,15 +212,19 @@ export const InvisibleProblem = () => {
             {/* Heat Loss Meter */}
             <div>
               <div className="flex justify-between items-center mb-3">
-                <span className="text-sm font-semibold text-[#888888] uppercase tracking-widest">Heat Loss</span>
-                <span className="text-lg font-bold text-amber-400">{heatLossPercent.toFixed(0)}%</span>
+                <span className="text-sm font-semibold text-[#888888] uppercase tracking-widest">
+                  Heat Loss
+                </span>
+                <span className="text-lg font-bold text-amber-400">
+                  {heatLossPercent.toFixed(0)}%
+                </span>
               </div>
               <div className="w-full h-2 bg-[#1a1410] rounded-full overflow-hidden">
                 <div
                   className="h-full bg-gradient-to-r from-amber-500 to-red-600"
                   style={{
                     width: `${heatLossPercent}%`,
-                    transition: 'width 0.05s linear',
+                    transition: "width 0.05s linear",
                   }}
                 />
               </div>
@@ -181,15 +233,19 @@ export const InvisibleProblem = () => {
             {/* Fuel Consumption Meter */}
             <div>
               <div className="flex justify-between items-center mb-3">
-                <span className="text-sm font-semibold text-[#888888] uppercase tracking-widest">Fuel Consumption</span>
-                <span className="text-lg font-bold text-red-500">{fuelMeterPercent.toFixed(0)}%</span>
+                <span className="text-sm font-semibold text-[#888888] uppercase tracking-widest">
+                  Fuel Consumption
+                </span>
+                <span className="text-lg font-bold text-red-500">
+                  {fuelMeterPercent.toFixed(0)}%
+                </span>
               </div>
               <div className="w-full h-2 bg-[#1a1410] rounded-full overflow-hidden">
                 <div
                   className="h-full bg-gradient-to-r from-red-600 to-red-800"
                   style={{
                     width: `${fuelMeterPercent}%`,
-                    transition: 'width 0.05s linear',
+                    transition: "width 0.05s linear",
                   }}
                 />
               </div>
@@ -198,15 +254,19 @@ export const InvisibleProblem = () => {
             {/* Efficiency Meter */}
             <div>
               <div className="flex justify-between items-center mb-3">
-                <span className="text-sm font-semibold text-[#888888] uppercase tracking-widest">System Efficiency</span>
-                <span className="text-lg font-bold text-green-500">{efficiencyPercent.toFixed(0)}%</span>
+                <span className="text-sm font-semibold text-[#888888] uppercase tracking-widest">
+                  System Efficiency
+                </span>
+                <span className="text-lg font-bold text-green-500">
+                  {efficiencyPercent.toFixed(0)}%
+                </span>
               </div>
               <div className="w-full h-2 bg-[#1a1410] rounded-full overflow-hidden">
                 <div
                   className="h-full bg-gradient-to-r from-green-600 to-green-700"
                   style={{
                     width: `${efficiencyPercent}%`,
-                    transition: 'width 0.05s linear',
+                    transition: "width 0.05s linear",
                   }}
                 />
               </div>
@@ -220,7 +280,8 @@ export const InvisibleProblem = () => {
               opacity: progress > 0.5 ? 0.8 : 0.3,
             }}
           >
-            Industrial systems run at 60-75% thermal efficiency on average. The rest is lost to convection, radiation, and exhaust.
+            Industrial systems run at 60-75% thermal efficiency on average. The
+            rest is lost to convection, radiation, and exhaust.
           </div>
         </div>
       </div>
@@ -232,7 +293,7 @@ export const InvisibleProblem = () => {
             opacity: 1;
           }
           100% {
-            transform: translateY(-200px) translateX(${Math.random() > 0.5 ? '' : '-'}50px);
+            transform: translateY(-200px) translateX(${Math.random() > 0.5 ? "" : "-"}50px);
             opacity: 0;
           }
         }

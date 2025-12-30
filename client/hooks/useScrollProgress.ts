@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from "react";
 
 interface ScrollProgress {
   progress: number; // 0 to 1 of total document height
@@ -7,7 +7,9 @@ interface ScrollProgress {
   ref?: React.RefObject<HTMLDivElement>;
 }
 
-export const useScrollProgress = (elementRef?: React.RefObject<HTMLDivElement>): ScrollProgress => {
+export const useScrollProgress = (
+  elementRef?: React.RefObject<HTMLDivElement>,
+): ScrollProgress => {
   const [progress, setProgress] = useState(0);
   const [isInView, setIsInView] = useState(false);
   const [scrollY, setScrollY] = useState(0);
@@ -15,11 +17,12 @@ export const useScrollProgress = (elementRef?: React.RefObject<HTMLDivElement>):
   const ref = elementRef || internalRef;
 
   useEffect(() => {
-    if (typeof window === 'undefined') return;
+    if (typeof window === "undefined") return;
 
     const handleScroll = () => {
       const currentScroll = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
       const scrollPercent = docHeight > 0 ? currentScroll / docHeight : 0;
 
       setProgress(Math.max(0, Math.min(1, scrollPercent)));
@@ -32,11 +35,11 @@ export const useScrollProgress = (elementRef?: React.RefObject<HTMLDivElement>):
       }
     };
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll(); // Initial call
 
     return () => {
-      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener("scroll", handleScroll);
     };
   }, [ref]);
 
@@ -51,7 +54,7 @@ export const useScrollRef = () => {
 // Hook for pinning sections
 export const useScrollPin = (
   containerRef: React.RefObject<HTMLDivElement>,
-  height: number = 500
+  height: number = 500,
 ) => {
   const [pinnedStyle, setPinnedStyle] = useState<React.CSSProperties>({});
 
@@ -67,15 +70,16 @@ export const useScrollPin = (
       const currentScroll = offset + window.innerHeight / 2;
 
       if (currentScroll >= containerTop && currentScroll <= containerBottom) {
-        const progress = (currentScroll - containerTop) / container.offsetHeight;
+        const progress =
+          (currentScroll - containerTop) / container.offsetHeight;
         setPinnedStyle({
           transform: `translateY(${progress * height}px)`,
         });
       }
     };
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, [height]);
 
   return pinnedStyle;
@@ -96,10 +100,10 @@ export const useParallax = (speed: number = 0.5) => {
       setTranslateY(distance * speed * -0.1);
     };
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
 
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, [speed]);
 
   return { ref, translateY };
@@ -117,7 +121,7 @@ export const useFadeIn = (threshold: number = 0.3) => {
           setOpacity(1);
         }
       },
-      { threshold }
+      { threshold },
     );
 
     if (ref.current) {

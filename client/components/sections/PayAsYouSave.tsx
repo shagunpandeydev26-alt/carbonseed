@@ -1,5 +1,5 @@
-import { useRef } from 'react';
-import { useScrollProgress } from '@/hooks/useScrollProgress';
+import { useRef } from "react";
+import { useScrollProgress } from "@/hooks/useScrollProgress";
 
 interface TimelinePhase {
   id: number;
@@ -12,26 +12,26 @@ const phases: TimelinePhase[] = [
   {
     id: 1,
     day: 0,
-    label: 'Baseline',
-    description: 'Establish normal operating conditions',
+    label: "Baseline",
+    description: "Establish normal operating conditions",
   },
   {
     id: 2,
     day: 7,
-    label: '7 Days',
-    description: 'Thermal model accumulates data',
+    label: "7 Days",
+    description: "Thermal model accumulates data",
   },
   {
     id: 3,
     day: 14,
-    label: '14 Days',
-    description: 'Baseline established. Savings measured.',
+    label: "14 Days",
+    description: "Baseline established. Savings measured.",
   },
   {
     id: 4,
     day: 21,
-    label: '21+ Days',
-    description: 'Revenue shares only begin after savings confirmed',
+    label: "21+ Days",
+    description: "Revenue shares only begin after savings confirmed",
   },
 ];
 
@@ -56,9 +56,9 @@ export const PayAsYouSave = () => {
               linear-gradient(0deg, transparent 24%, rgba(38,92,50,0.05) 25%, rgba(38,92,50,0.05) 26%, transparent 27%, transparent 74%, rgba(38,92,50,0.05) 75%, rgba(38,92,50,0.05) 76%, transparent 77%, transparent),
               linear-gradient(90deg, transparent 24%, rgba(38,92,50,0.05) 25%, rgba(38,92,50,0.05) 26%, transparent 27%, transparent 74%, rgba(38,92,50,0.05) 75%, rgba(38,92,50,0.05) 76%, transparent 77%, transparent)
             `,
-            backgroundSize: '60px 60px',
-            width: '100%',
-            height: '100%',
+            backgroundSize: "60px 60px",
+            width: "100%",
+            height: "100%",
           }}
         />
       </div>
@@ -86,7 +86,7 @@ export const PayAsYouSave = () => {
               className="absolute top-1/2 left-0 h-1 bg-gradient-to-r from-amber-400 to-green-500"
               style={{
                 width: `${timelineProgress * 100}%`,
-                transition: 'width 0.05s linear',
+                transition: "width 0.05s linear",
               }}
             />
 
@@ -94,17 +94,29 @@ export const PayAsYouSave = () => {
             <div className="relative flex justify-between items-center">
               {phases.map((phase, index) => {
                 const isActive = index <= timelineProgress * phases.length;
-                const nodeProgress = Math.max(0, Math.min(1, timelineProgress * phases.length - index));
+                const nodeProgress = Math.max(
+                  0,
+                  Math.min(1, timelineProgress * phases.length - index),
+                );
 
                 return (
-                  <div key={phase.id} className="flex flex-col items-center gap-4">
+                  <div
+                    key={phase.id}
+                    className="flex flex-col items-center gap-4"
+                  >
                     {/* Node circle */}
                     <div
                       className="w-8 h-8 rounded-full border-4 transition-all duration-300 z-10 relative"
                       style={{
-                        borderColor: isActive ? 'rgba(38, 92, 50, 1)' : 'rgba(100, 100, 100, 0.5)',
-                        backgroundColor: isActive ? 'rgba(38, 92, 50, 0.2)' : 'rgba(20, 20, 20, 1)',
-                        boxShadow: isActive ? '0 0 12px rgba(38, 92, 50, 0.6)' : 'none',
+                        borderColor: isActive
+                          ? "rgba(38, 92, 50, 1)"
+                          : "rgba(100, 100, 100, 0.5)",
+                        backgroundColor: isActive
+                          ? "rgba(38, 92, 50, 0.2)"
+                          : "rgba(20, 20, 20, 1)",
+                        boxShadow: isActive
+                          ? "0 0 12px rgba(38, 92, 50, 0.6)"
+                          : "none",
                         transform: `scale(${1 + nodeProgress * 0.3})`,
                       }}
                     />
@@ -138,14 +150,24 @@ export const PayAsYouSave = () => {
             <div
               className="p-6 md:p-8 border rounded-lg transition-all duration-500"
               style={{
-                borderColor: timelineProgress > 0 ? 'rgba(200, 100, 50, 0.8)' : 'rgba(100, 100, 100, 0.3)',
-                backgroundColor: timelineProgress > 0 ? 'rgba(200, 100, 50, 0.1)' : 'transparent',
+                borderColor:
+                  timelineProgress > 0
+                    ? "rgba(200, 100, 50, 0.8)"
+                    : "rgba(100, 100, 100, 0.3)",
+                backgroundColor:
+                  timelineProgress > 0
+                    ? "rgba(200, 100, 50, 0.1)"
+                    : "transparent",
               }}
             >
               <div className="flex items-start gap-4">
-                <div className="text-2xl font-bold text-amber-400 flex-shrink-0">14</div>
+                <div className="text-2xl font-bold text-amber-400 flex-shrink-0">
+                  14
+                </div>
                 <div>
-                  <h3 className="text-lg md:text-xl font-bold text-white mb-2">Day Baseline Period</h3>
+                  <h3 className="text-lg md:text-xl font-bold text-white mb-2">
+                    Day Baseline Period
+                  </h3>
                   <ul className="space-y-2 text-sm text-[#888888]">
                     <li>✓ System profiles thermal signature</li>
                     <li>✓ Accumulates operational patterns</li>
@@ -160,14 +182,24 @@ export const PayAsYouSave = () => {
             <div
               className="p-6 md:p-8 border rounded-lg transition-all duration-500"
               style={{
-                borderColor: savingsRevealProgress > 0 ? 'rgba(38, 92, 50, 0.8)' : 'rgba(100, 100, 100, 0.3)',
-                backgroundColor: savingsRevealProgress > 0 ? 'rgba(38, 92, 50, 0.1)' : 'transparent',
+                borderColor:
+                  savingsRevealProgress > 0
+                    ? "rgba(38, 92, 50, 0.8)"
+                    : "rgba(100, 100, 100, 0.3)",
+                backgroundColor:
+                  savingsRevealProgress > 0
+                    ? "rgba(38, 92, 50, 0.1)"
+                    : "transparent",
               }}
             >
               <div className="flex items-start gap-4">
-                <div className="text-2xl font-bold text-green-500 flex-shrink-0">∞</div>
+                <div className="text-2xl font-bold text-green-500 flex-shrink-0">
+                  ∞
+                </div>
                 <div>
-                  <h3 className="text-lg md:text-xl font-bold text-white mb-2">Ongoing Savings Phase</h3>
+                  <h3 className="text-lg md:text-xl font-bold text-white mb-2">
+                    Ongoing Savings Phase
+                  </h3>
                   <ul className="space-y-2 text-sm text-[#888888]">
                     <li>✓ System optimizes operations</li>
                     <li>✓ Savings measured against baseline</li>
@@ -186,10 +218,12 @@ export const PayAsYouSave = () => {
           style={{
             opacity: savingsRevealProgress > 0.5 ? 1 : 0.5,
             transform: `translateY(${Math.max(0, 1 - savingsRevealProgress) * 20}px)`,
-            transition: 'opacity 0.3s, transform 0.3s',
+            transition: "opacity 0.3s, transform 0.3s",
           }}
         >
-          <h3 className="text-xl md:text-2xl font-bold text-white mb-6">How Revenue Sharing Works</h3>
+          <h3 className="text-xl md:text-2xl font-bold text-white mb-6">
+            How Revenue Sharing Works
+          </h3>
 
           <div className="space-y-4">
             <div className="flex gap-4">
@@ -197,8 +231,13 @@ export const PayAsYouSave = () => {
                 1
               </div>
               <div>
-                <h4 className="font-semibold text-white mb-1">Measure Baseline</h4>
-                <p className="text-sm text-[#888888]">14-day period establishes your normal fuel consumption and costs</p>
+                <h4 className="font-semibold text-white mb-1">
+                  Measure Baseline
+                </h4>
+                <p className="text-sm text-[#888888]">
+                  14-day period establishes your normal fuel consumption and
+                  costs
+                </p>
               </div>
             </div>
 
@@ -207,8 +246,12 @@ export const PayAsYouSave = () => {
                 2
               </div>
               <div>
-                <h4 className="font-semibold text-white mb-1">Activate Optimization</h4>
-                <p className="text-sm text-[#888888]">Carbonseed system begins optimizing your thermal operations</p>
+                <h4 className="font-semibold text-white mb-1">
+                  Activate Optimization
+                </h4>
+                <p className="text-sm text-[#888888]">
+                  Carbonseed system begins optimizing your thermal operations
+                </p>
               </div>
             </div>
 
@@ -217,8 +260,12 @@ export const PayAsYouSave = () => {
                 3
               </div>
               <div>
-                <h4 className="font-semibold text-white mb-1">Measure Savings</h4>
-                <p className="text-sm text-[#888888]">System calculates fuel saved and CO₂ reduced vs baseline</p>
+                <h4 className="font-semibold text-white mb-1">
+                  Measure Savings
+                </h4>
+                <p className="text-sm text-[#888888]">
+                  System calculates fuel saved and CO₂ reduced vs baseline
+                </p>
               </div>
             </div>
 
@@ -228,7 +275,10 @@ export const PayAsYouSave = () => {
               </div>
               <div>
                 <h4 className="font-semibold text-white mb-1">Share Revenue</h4>
-                <p className="text-sm text-[#888888]">Carbonseed takes a percentage of verified fuel cost savings only</p>
+                <p className="text-sm text-[#888888]">
+                  Carbonseed takes a percentage of verified fuel cost savings
+                  only
+                </p>
               </div>
             </div>
           </div>
@@ -236,7 +286,8 @@ export const PayAsYouSave = () => {
           <div className="mt-8 pt-8 border-t border-[#333333] bg-gradient-to-br from-[#0d0a07] to-transparent p-6 rounded">
             <p className="text-amber-400 font-semibold mb-2">Key principle:</p>
             <p className="text-[#888888]">
-              Carbonseed's success is directly tied to your operational savings. We only earn when your facility saves money and reduces emissions.
+              Carbonseed's success is directly tied to your operational savings.
+              We only earn when your facility saves money and reduces emissions.
             </p>
           </div>
         </div>
@@ -249,7 +300,8 @@ export const PayAsYouSave = () => {
           }}
         >
           <p className="text-[#888888] italic">
-            This alignment ensures Carbonseed is invested in your long-term success.
+            This alignment ensures Carbonseed is invested in your long-term
+            success.
           </p>
         </div>
       </div>

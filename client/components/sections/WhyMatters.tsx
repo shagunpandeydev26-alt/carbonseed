@@ -1,5 +1,5 @@
-import { useRef } from 'react';
-import { useScrollProgress } from '@/hooks/useScrollProgress';
+import { useRef } from "react";
+import { useScrollProgress } from "@/hooks/useScrollProgress";
 
 export const WhyMatters = () => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -21,11 +21,11 @@ export const WhyMatters = () => {
             key={i}
             className="absolute rounded-full"
             style={{
-              width: '2px',
-              height: '2px',
+              width: "2px",
+              height: "2px",
               left: `${Math.random() * 100}%`,
               top: `${Math.random() * 100}%`,
-              backgroundColor: 'rgba(200, 200, 200, 0.5)',
+              backgroundColor: "rgba(200, 200, 200, 0.5)",
               opacity: planetOpacity * (Math.random() * 0.8 + 0.2),
               animation: `twinkle ${2 + Math.random() * 3}s ease-in-out infinite`,
               animationDelay: `${Math.random() * 3}s`,
@@ -40,8 +40,8 @@ export const WhyMatters = () => {
           <div
             style={{
               transform: `scale(${zoomScale})`,
-              transition: 'transform 0.05s linear',
-              transformOrigin: 'center center',
+              transition: "transform 0.05s linear",
+              transformOrigin: "center center",
             }}
           >
             {/* Factory visualization */}
@@ -60,12 +60,44 @@ export const WhyMatters = () => {
 
                 {/* Factory structure */}
                 {/* Main building */}
-                <rect x="80" y="100" width="240" height="200" fill="rgba(100, 100, 100, 0.2)" stroke="rgba(150, 150, 150, 0.4)" strokeWidth="2" />
+                <rect
+                  x="80"
+                  y="100"
+                  width="240"
+                  height="200"
+                  fill="rgba(100, 100, 100, 0.2)"
+                  stroke="rgba(150, 150, 150, 0.4)"
+                  strokeWidth="2"
+                />
 
                 {/* Chimneys */}
-                <rect x="100" y="40" width="30" height="60" fill="rgba(80, 80, 80, 0.3)" stroke="rgba(150, 150, 150, 0.4)" strokeWidth="2" />
-                <rect x="185" y="30" width="30" height="70" fill="rgba(80, 80, 80, 0.3)" stroke="rgba(150, 150, 150, 0.4)" strokeWidth="2" />
-                <rect x="270" y="45" width="30" height="55" fill="rgba(80, 80, 80, 0.3)" stroke="rgba(150, 150, 150, 0.4)" strokeWidth="2" />
+                <rect
+                  x="100"
+                  y="40"
+                  width="30"
+                  height="60"
+                  fill="rgba(80, 80, 80, 0.3)"
+                  stroke="rgba(150, 150, 150, 0.4)"
+                  strokeWidth="2"
+                />
+                <rect
+                  x="185"
+                  y="30"
+                  width="30"
+                  height="70"
+                  fill="rgba(80, 80, 80, 0.3)"
+                  stroke="rgba(150, 150, 150, 0.4)"
+                  strokeWidth="2"
+                />
+                <rect
+                  x="270"
+                  y="45"
+                  width="30"
+                  height="55"
+                  fill="rgba(80, 80, 80, 0.3)"
+                  stroke="rgba(150, 150, 150, 0.4)"
+                  strokeWidth="2"
+                />
 
                 {/* Heat indicators before optimization */}
                 {progress < 0.5 && (
@@ -113,7 +145,13 @@ export const WhyMatters = () => {
                 ))}
 
                 {/* Surrounding landscape */}
-                <ellipse cx="200" cy="330" rx="150" ry="40" fill="rgba(0, 0, 0, 0.1)" />
+                <ellipse
+                  cx="200"
+                  cy="330"
+                  rx="150"
+                  ry="40"
+                  fill="rgba(0, 0, 0, 0.1)"
+                />
 
                 {/* City expansion (visible as zoom progresses) */}
                 {zoomScale < 0.7 && (
@@ -159,10 +197,29 @@ export const WhyMatters = () => {
               >
                 {/* Planet surface patterns */}
                 {planetOpacity > 0.3 && (
-                  <svg className="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">
-                    <circle cx="35" cy="35" r="8" fill="rgba(100, 150, 100, 0.3)" />
-                    <circle cx="70" cy="60" r="12" fill="rgba(50, 100, 50, 0.3)" />
-                    <path d="M 20 50 Q 40 45 60 55" stroke="rgba(50, 100, 50, 0.2)" strokeWidth="1" fill="none" />
+                  <svg
+                    className="w-full h-full"
+                    viewBox="0 0 100 100"
+                    preserveAspectRatio="xMidYMid slice"
+                  >
+                    <circle
+                      cx="35"
+                      cy="35"
+                      r="8"
+                      fill="rgba(100, 150, 100, 0.3)"
+                    />
+                    <circle
+                      cx="70"
+                      cy="60"
+                      r="12"
+                      fill="rgba(50, 100, 50, 0.3)"
+                    />
+                    <path
+                      d="M 20 50 Q 40 45 60 55"
+                      stroke="rgba(50, 100, 50, 0.2)"
+                      strokeWidth="1"
+                      fill="none"
+                    />
                   </svg>
                 )}
               </div>
@@ -190,7 +247,9 @@ export const WhyMatters = () => {
               <>
                 Scaled Globally
                 <br />
-                <span className="text-industrial-green">Thermal Efficiency is Climate Action</span>
+                <span className="text-industrial-green">
+                  Thermal Efficiency is Climate Action
+                </span>
               </>
             )}
           </h2>
@@ -198,10 +257,10 @@ export const WhyMatters = () => {
           {/* Description with different focuses */}
           <p className="text-lg text-[#b0b0b0] leading-relaxed">
             {progress < 0.4
-              ? 'One factory with improved thermal efficiency saves thousands of tons of CO₂ annually.'
+              ? "One factory with improved thermal efficiency saves thousands of tons of CO₂ annually."
               : progress < 0.7
-                ? 'Industrial clusters worldwide waste enough heat to power cities. Recovery is systemic change.'
-                : 'When thermal intelligence scales globally, emissions drop. Operational costs fall. Industries thrive.'}
+                ? "Industrial clusters worldwide waste enough heat to power cities. Recovery is systemic change."
+                : "When thermal intelligence scales globally, emissions drop. Operational costs fall. Industries thrive."}
           </p>
 
           {/* Impact stats - revealed progressively */}
@@ -212,9 +271,15 @@ export const WhyMatters = () => {
                 opacity: 0.3 + Math.min(1, progress * 2) * 0.7,
               }}
             >
-              <div className="text-3xl md:text-4xl font-bold text-amber-400 mb-2">30%</div>
-              <div className="text-sm text-[#888888] uppercase tracking-widest">Average Fuel Savings</div>
-              <p className="text-xs text-[#666666] mt-2">Per optimized facility</p>
+              <div className="text-3xl md:text-4xl font-bold text-amber-400 mb-2">
+                30%
+              </div>
+              <div className="text-sm text-[#888888] uppercase tracking-widest">
+                Average Fuel Savings
+              </div>
+              <p className="text-xs text-[#666666] mt-2">
+                Per optimized facility
+              </p>
             </div>
 
             <div
@@ -223,9 +288,15 @@ export const WhyMatters = () => {
                 opacity: 0.3 + Math.min(1, (progress - 0.2) * 2) * 0.7,
               }}
             >
-              <div className="text-3xl md:text-4xl font-bold text-industrial-green mb-2">40%</div>
-              <div className="text-sm text-[#888888] uppercase tracking-widest">CO₂ Reduction</div>
-              <p className="text-xs text-[#666666] mt-2">Direct emissions impact</p>
+              <div className="text-3xl md:text-4xl font-bold text-industrial-green mb-2">
+                40%
+              </div>
+              <div className="text-sm text-[#888888] uppercase tracking-widest">
+                CO₂ Reduction
+              </div>
+              <p className="text-xs text-[#666666] mt-2">
+                Direct emissions impact
+              </p>
             </div>
 
             <div
@@ -234,9 +305,15 @@ export const WhyMatters = () => {
                 opacity: 0.3 + Math.min(1, (progress - 0.4) * 2) * 0.7,
               }}
             >
-              <div className="text-3xl md:text-4xl font-bold text-industrial-blue mb-2">∞</div>
-              <div className="text-sm text-[#888888] uppercase tracking-widest">Scalable</div>
-              <p className="text-xs text-[#666666] mt-2">Every industry, every region</p>
+              <div className="text-3xl md:text-4xl font-bold text-industrial-blue mb-2">
+                ∞
+              </div>
+              <div className="text-sm text-[#888888] uppercase tracking-widest">
+                Scalable
+              </div>
+              <p className="text-xs text-[#666666] mt-2">
+                Every industry, every region
+              </p>
             </div>
           </div>
         </div>
@@ -251,7 +328,9 @@ export const WhyMatters = () => {
           <p className="text-lg text-white font-semibold">
             Thermal efficiency is not a feature.
             <br />
-            <span className="text-amber-400">It is climate action that pays.</span>
+            <span className="text-amber-400">
+              It is climate action that pays.
+            </span>
           </p>
         </div>
       </div>

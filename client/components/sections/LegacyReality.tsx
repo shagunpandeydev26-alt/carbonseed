@@ -1,5 +1,5 @@
-import { useRef } from 'react';
-import { useScrollProgress } from '@/hooks/useScrollProgress';
+import { useRef } from "react";
+import { useScrollProgress } from "@/hooks/useScrollProgress";
 
 interface Panel {
   id: number;
@@ -11,13 +11,41 @@ interface Panel {
 const panels: Panel[] = [
   {
     id: 1,
-    title: 'Legacy Boilers',
-    description: 'Built decades ago. No sensors. No data. Manual operation.',
+    title: "Legacy Boilers",
+    description: "Built decades ago. No sensors. No data. Manual operation.",
     icon: (
-      <svg className="w-16 h-16" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="12" y="24" width="40" height="28" rx="2" stroke="currentColor" strokeWidth="2" />
-        <line x1="32" y1="24" x2="32" y2="12" stroke="currentColor" strokeWidth="2" />
-        <rect x="28" y="8" width="8" height="8" rx="1" stroke="currentColor" strokeWidth="2" />
+      <svg
+        className="w-16 h-16"
+        viewBox="0 0 64 64"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <rect
+          x="12"
+          y="24"
+          width="40"
+          height="28"
+          rx="2"
+          stroke="currentColor"
+          strokeWidth="2"
+        />
+        <line
+          x1="32"
+          y1="24"
+          x2="32"
+          y2="12"
+          stroke="currentColor"
+          strokeWidth="2"
+        />
+        <rect
+          x="28"
+          y="8"
+          width="8"
+          height="8"
+          rx="1"
+          stroke="currentColor"
+          strokeWidth="2"
+        />
         <circle cx="20" cy="38" r="3" stroke="currentColor" strokeWidth="2" />
         <circle cx="44" cy="38" r="3" stroke="currentColor" strokeWidth="2" />
       </svg>
@@ -25,40 +53,133 @@ const panels: Panel[] = [
   },
   {
     id: 2,
-    title: 'Analog Gauges',
-    description: 'Temperature, pressure, flow. All read by eye. No trend data.',
+    title: "Analog Gauges",
+    description: "Temperature, pressure, flow. All read by eye. No trend data.",
     icon: (
-      <svg className="w-16 h-16" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <svg
+        className="w-16 h-16"
+        viewBox="0 0 64 64"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
         <circle cx="32" cy="32" r="18" stroke="currentColor" strokeWidth="2" />
-        <line x1="32" y1="32" x2="32" y2="18" stroke="currentColor" strokeWidth="2" />
+        <line
+          x1="32"
+          y1="32"
+          x2="32"
+          y2="18"
+          stroke="currentColor"
+          strokeWidth="2"
+        />
         <circle cx="32" cy="32" r="3" fill="currentColor" />
-        <path d="M 32 14 A 18 18 0 0 1 50 32" stroke="currentColor" strokeWidth="1.5" opacity="0.5" />
+        <path
+          d="M 32 14 A 18 18 0 0 1 50 32"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          opacity="0.5"
+        />
       </svg>
     ),
   },
   {
     id: 3,
-    title: 'Manual Logbooks',
-    description: 'Handwritten records. Inconsistent. Unreliable. Lost to time.',
+    title: "Manual Logbooks",
+    description: "Handwritten records. Inconsistent. Unreliable. Lost to time.",
     icon: (
-      <svg className="w-16 h-16" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="14" y="12" width="36" height="40" rx="2" stroke="currentColor" strokeWidth="2" />
-        <line x1="24" y1="20" x2="52" y2="20" stroke="currentColor" strokeWidth="1.5" opacity="0.6" />
-        <line x1="24" y1="28" x2="52" y2="28" stroke="currentColor" strokeWidth="1.5" opacity="0.6" />
-        <line x1="24" y1="36" x2="52" y2="36" stroke="currentColor" strokeWidth="1.5" opacity="0.6" />
-        <line x1="24" y1="44" x2="52" y2="44" stroke="currentColor" strokeWidth="1.5" opacity="0.6" />
+      <svg
+        className="w-16 h-16"
+        viewBox="0 0 64 64"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <rect
+          x="14"
+          y="12"
+          width="36"
+          height="40"
+          rx="2"
+          stroke="currentColor"
+          strokeWidth="2"
+        />
+        <line
+          x1="24"
+          y1="20"
+          x2="52"
+          y2="20"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          opacity="0.6"
+        />
+        <line
+          x1="24"
+          y1="28"
+          x2="52"
+          y2="28"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          opacity="0.6"
+        />
+        <line
+          x1="24"
+          y1="36"
+          x2="52"
+          y2="36"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          opacity="0.6"
+        />
+        <line
+          x1="24"
+          y1="44"
+          x2="52"
+          y2="44"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          opacity="0.6"
+        />
       </svg>
     ),
   },
   {
     id: 4,
-    title: 'Disconnected Systems',
-    description: 'No integration. Boiler, burner, and controls operate independently.',
+    title: "Disconnected Systems",
+    description:
+      "No integration. Boiler, burner, and controls operate independently.",
     icon: (
-      <svg className="w-16 h-16" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="8" y="24" width="16" height="24" rx="2" stroke="currentColor" strokeWidth="2" />
-        <rect x="40" y="24" width="16" height="24" rx="2" stroke="currentColor" strokeWidth="2" />
-        <line x1="24" y1="36" x2="40" y2="36" stroke="currentColor" strokeWidth="1.5" opacity="0.4" strokeDasharray="4" />
+      <svg
+        className="w-16 h-16"
+        viewBox="0 0 64 64"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <rect
+          x="8"
+          y="24"
+          width="16"
+          height="24"
+          rx="2"
+          stroke="currentColor"
+          strokeWidth="2"
+        />
+        <rect
+          x="40"
+          y="24"
+          width="16"
+          height="24"
+          rx="2"
+          stroke="currentColor"
+          strokeWidth="2"
+        />
+        <line
+          x1="24"
+          y1="36"
+          x2="40"
+          y2="36"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          opacity="0.4"
+          strokeDasharray="4"
+        />
       </svg>
     ),
   },
@@ -72,11 +193,18 @@ export const LegacyReality = () => {
   // Calculate horizontal scroll based on vertical scroll progress
   // Progress 0-1 maps to scroll 0 to full width
   const scrollPercentage = Math.min(progress * 1.5, 1);
-  const maxScroll = Math.max(0, (scrollContainerRef.current?.scrollWidth || 0) - (scrollContainerRef.current?.clientWidth || 0));
+  const maxScroll = Math.max(
+    0,
+    (scrollContainerRef.current?.scrollWidth || 0) -
+      (scrollContainerRef.current?.clientWidth || 0),
+  );
   const translateX = -scrollPercentage * maxScroll;
 
   return (
-    <div ref={containerRef} className="relative w-full min-h-screen bg-gradient-to-b from-[#050302] via-[#0d0a07] to-[#1a1410] overflow-hidden section-container">
+    <div
+      ref={containerRef}
+      className="relative w-full min-h-screen bg-gradient-to-b from-[#050302] via-[#0d0a07] to-[#1a1410] overflow-hidden section-container"
+    >
       {/* Background grid */}
       <div className="absolute inset-0 opacity-10">
         <div
@@ -85,9 +213,9 @@ export const LegacyReality = () => {
               linear-gradient(0deg, transparent 24%, rgba(200,100,50,0.05) 25%, rgba(200,100,50,0.05) 26%, transparent 27%, transparent 74%, rgba(200,100,50,0.05) 75%, rgba(200,100,50,0.05) 76%, transparent 77%, transparent),
               linear-gradient(90deg, transparent 24%, rgba(200,100,50,0.05) 25%, rgba(200,100,50,0.05) 26%, transparent 27%, transparent 74%, rgba(200,100,50,0.05) 75%, rgba(200,100,50,0.05) 76%, transparent 77%, transparent)
             `,
-            backgroundSize: '80px 80px',
-            width: '100%',
-            height: '100%',
+            backgroundSize: "80px 80px",
+            width: "100%",
+            height: "100%",
           }}
         />
       </div>
@@ -101,7 +229,8 @@ export const LegacyReality = () => {
               opacity: 0.5 + progress * 0.5,
             }}
           >
-            Most Factories Run On<br />
+            Most Factories Run On
+            <br />
             <span className="text-amber-400">Legacy Thermal Systems.</span>
           </h2>
         </div>
@@ -113,8 +242,8 @@ export const LegacyReality = () => {
             className="flex gap-6 md:gap-8 pb-12"
             style={{
               transform: `translateX(${translateX}px)`,
-              transition: 'transform 0.05s linear',
-              width: 'fit-content',
+              transition: "transform 0.05s linear",
+              width: "fit-content",
             }}
           >
             {panels.map((panel, index) => (
@@ -124,7 +253,7 @@ export const LegacyReality = () => {
                 style={{
                   opacity: 0.6 + (progress - index * 0.25) * 2,
                   transform: `scale(${0.95 + (progress - index * 0.25) * 0.1})`,
-                  transition: 'opacity 0.05s linear, transform 0.05s linear',
+                  transition: "opacity 0.05s linear, transform 0.05s linear",
                 }}
               >
                 <div
@@ -165,7 +294,9 @@ export const LegacyReality = () => {
         <div className="w-full max-w-7xl px-6 md:px-8 mt-12">
           <div className="flex items-center gap-3 text-[#666666] text-sm">
             <div className="flex-1 h-px bg-gradient-to-r from-transparent via-[#333333] to-transparent" />
-            <span className="opacity-50">Scroll to explore legacy patterns</span>
+            <span className="opacity-50">
+              Scroll to explore legacy patterns
+            </span>
             <div className="flex-1 h-px bg-gradient-to-r from-transparent via-[#333333] to-transparent" />
           </div>
         </div>

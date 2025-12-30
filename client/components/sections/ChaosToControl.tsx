@@ -1,5 +1,5 @@
-import { useRef } from 'react';
-import { useScrollProgress } from '@/hooks/useScrollProgress';
+import { useRef } from "react";
+import { useScrollProgress } from "@/hooks/useScrollProgress";
 
 export const ChaosToControl = () => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -15,7 +15,10 @@ export const ChaosToControl = () => {
   const transformProgress = Math.min(1, progress * 1.2);
 
   return (
-    <div ref={containerRef} className="relative w-full min-h-screen bg-gradient-to-b from-[#050302] via-[#0d0a07] to-[#1a1410] overflow-hidden section-container">
+    <div
+      ref={containerRef}
+      className="relative w-full min-h-screen bg-gradient-to-b from-[#050302] via-[#0d0a07] to-[#1a1410] overflow-hidden section-container"
+    >
       {/* Background animation effect */}
       <div
         className="absolute inset-0 opacity-15"
@@ -60,11 +63,13 @@ export const ChaosToControl = () => {
             style={{
               opacity: 1 - transformProgress * 0.5,
               transform: `scale(${1 - transformProgress * 0.1})`,
-              transition: 'opacity 0.05s ease-out, transform 0.05s ease-out',
+              transition: "opacity 0.05s ease-out, transform 0.05s ease-out",
             }}
           >
             <div className="text-center mb-6">
-              <h3 className="text-2xl md:text-3xl font-bold text-white mb-2">Before</h3>
+              <h3 className="text-2xl md:text-3xl font-bold text-white mb-2">
+                Before
+              </h3>
               <p className="text-[#888888]">Uncontrolled thermal dynamics</p>
             </div>
 
@@ -76,7 +81,13 @@ export const ChaosToControl = () => {
                 preserveAspectRatio="xMidYMid meet"
               >
                 <defs>
-                  <linearGradient id="chaosGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <linearGradient
+                    id="chaosGrad"
+                    x1="0%"
+                    y1="0%"
+                    x2="100%"
+                    y2="100%"
+                  >
                     <stop offset="0%" stopColor="rgba(200,100,50,0.4)" />
                     <stop offset="100%" stopColor="rgba(200,50,50,0.6)" />
                   </linearGradient>
@@ -124,7 +135,9 @@ export const ChaosToControl = () => {
               </svg>
 
               <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-[#0d0a07] to-transparent p-4 text-center">
-                <span className="text-sm font-semibold text-red-500 uppercase tracking-widest">Unstable</span>
+                <span className="text-sm font-semibold text-red-500 uppercase tracking-widest">
+                  Unstable
+                </span>
               </div>
             </div>
           </div>
@@ -134,11 +147,13 @@ export const ChaosToControl = () => {
             style={{
               opacity: transformProgress * 0.5 + 0.5,
               transform: `scale(${0.9 + transformProgress * 0.1})`,
-              transition: 'opacity 0.05s ease-out, transform 0.05s ease-out',
+              transition: "opacity 0.05s ease-out, transform 0.05s ease-out",
             }}
           >
             <div className="text-center mb-6">
-              <h3 className="text-2xl md:text-3xl font-bold text-white mb-2">After</h3>
+              <h3 className="text-2xl md:text-3xl font-bold text-white mb-2">
+                After
+              </h3>
               <p className="text-[#888888]">Optimized thermal efficiency</p>
             </div>
 
@@ -150,7 +165,13 @@ export const ChaosToControl = () => {
                 preserveAspectRatio="xMidYMid meet"
               >
                 <defs>
-                  <linearGradient id="controlGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <linearGradient
+                    id="controlGrad"
+                    x1="0%"
+                    y1="0%"
+                    x2="100%"
+                    y2="100%"
+                  >
                     <stop offset="0%" stopColor="rgba(38,92,50,0.4)" />
                     <stop offset="100%" stopColor="rgba(38,92,50,0.6)" />
                   </linearGradient>
@@ -184,7 +205,9 @@ export const ChaosToControl = () => {
               </svg>
 
               <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-[#0d0a07] to-transparent p-4 text-center">
-                <span className="text-sm font-semibold text-green-500 uppercase tracking-widest">Stable</span>
+                <span className="text-sm font-semibold text-green-500 uppercase tracking-widest">
+                  Stable
+                </span>
               </div>
             </div>
           </div>
@@ -193,7 +216,9 @@ export const ChaosToControl = () => {
         {/* Metrics display */}
         <div className="w-full grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mt-12">
           <div className="p-4 md:p-6 border border-[#333333] rounded-lg bg-gradient-to-br from-[#1a1410] to-[#0d0a07]">
-            <div className="text-xs md:text-sm font-semibold text-[#888888] uppercase tracking-widest mb-3">Fuel Consumption</div>
+            <div className="text-xs md:text-sm font-semibold text-[#888888] uppercase tracking-widest mb-3">
+              Fuel Consumption
+            </div>
             <div className="text-3xl md:text-4xl font-bold text-amber-400">
               {fuelConsumption.toFixed(0)}%
             </div>
@@ -207,14 +232,16 @@ export const ChaosToControl = () => {
                 className="h-full bg-gradient-to-r from-amber-500 to-red-600"
                 style={{
                   width: `${fuelConsumption}%`,
-                  transition: 'width 0.05s linear',
+                  transition: "width 0.05s linear",
                 }}
               />
             </div>
           </div>
 
           <div className="p-4 md:p-6 border border-[#333333] rounded-lg bg-gradient-to-br from-[#1a1410] to-[#0d0a07]">
-            <div className="text-xs md:text-sm font-semibold text-[#888888] uppercase tracking-widest mb-3">System Efficiency</div>
+            <div className="text-xs md:text-sm font-semibold text-[#888888] uppercase tracking-widest mb-3">
+              System Efficiency
+            </div>
             <div className="text-3xl md:text-4xl font-bold text-industrial-green">
               {efficiency.toFixed(0)}%
             </div>
@@ -223,14 +250,16 @@ export const ChaosToControl = () => {
                 className="h-full bg-gradient-to-r from-green-600 to-green-700"
                 style={{
                   width: `${efficiency}%`,
-                  transition: 'width 0.05s linear',
+                  transition: "width 0.05s linear",
                 }}
               />
             </div>
           </div>
 
           <div className="p-4 md:p-6 border border-[#333333] rounded-lg bg-gradient-to-br from-[#1a1410] to-[#0d0a07]">
-            <div className="text-xs md:text-sm font-semibold text-[#888888] uppercase tracking-widest mb-3">Heat Loss</div>
+            <div className="text-xs md:text-sm font-semibold text-[#888888] uppercase tracking-widest mb-3">
+              Heat Loss
+            </div>
             <div className="text-3xl md:text-4xl font-bold text-red-500">
               {heatLoss.toFixed(0)}%
             </div>
@@ -239,14 +268,16 @@ export const ChaosToControl = () => {
                 className="h-full bg-gradient-to-r from-red-600 to-red-800"
                 style={{
                   width: `${heatLoss}%`,
-                  transition: 'width 0.05s linear',
+                  transition: "width 0.05s linear",
                 }}
               />
             </div>
           </div>
 
           <div className="p-4 md:p-6 border border-[#333333] rounded-lg bg-gradient-to-br from-[#1a1410] to-[#0d0a07]">
-            <div className="text-xs md:text-sm font-semibold text-[#888888] uppercase tracking-widest mb-3">System Stability</div>
+            <div className="text-xs md:text-sm font-semibold text-[#888888] uppercase tracking-widest mb-3">
+              System Stability
+            </div>
             <div className="text-3xl md:text-4xl font-bold text-industrial-green">
               {stability.toFixed(0)}%
             </div>
@@ -255,7 +286,7 @@ export const ChaosToControl = () => {
                 className="h-full bg-gradient-to-r from-green-600 to-green-700"
                 style={{
                   width: `${stability}%`,
-                  transition: 'width 0.05s linear',
+                  transition: "width 0.05s linear",
                 }}
               />
             </div>
@@ -266,7 +297,8 @@ export const ChaosToControl = () => {
         <div
           className="w-full text-center mt-12 pt-8 border-t border-[#333333]"
           style={{
-            opacity: transformProgress > 0.7 ? (transformProgress - 0.7) * 5 : 0,
+            opacity:
+              transformProgress > 0.7 ? (transformProgress - 0.7) * 5 : 0,
           }}
         >
           <p className="text-xl md:text-2xl text-white font-semibold">
