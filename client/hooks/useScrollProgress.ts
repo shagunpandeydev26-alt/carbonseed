@@ -13,7 +13,7 @@ export const useScrollProgress = (): ScrollProgress => {
   const elementRef = useRef<HTMLDivElement>(null);
 
   const handleScroll = useCallback(() => {
-    if (!elementRef.current) return;
+    if (typeof window === 'undefined' || !elementRef.current) return;
 
     const element = elementRef.current;
     const rect = element.getBoundingClientRect();
@@ -33,6 +33,8 @@ export const useScrollProgress = (): ScrollProgress => {
   }, []);
 
   useEffect(() => {
+    if (typeof window === 'undefined') return;
+
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll(); // Initial call
 
@@ -41,7 +43,7 @@ export const useScrollProgress = (): ScrollProgress => {
     };
   }, [handleScroll]);
 
-  return { progress, isInView, scrollY: window.scrollY };
+  return { progress, isInView, scrollY };
 };
 
 export const useScrollRef = () => {
