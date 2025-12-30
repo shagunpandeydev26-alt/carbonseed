@@ -200,7 +200,7 @@ export const ChaosToControl = () => {
             <div
               className="w-full h-1 bg-[#1a1410] rounded-full mt-3 overflow-hidden"
               style={{
-                background: `linear-gradient(90deg, rgba(200,100,50,0.3) 0%, rgba(200,100,50,0.1) ${fuelConsumption}%)',
+                background: `linear-gradient(90deg, rgba(200,100,50,0.3) 0%, rgba(200,100,50,0.1) ${fuelConsumption}%)`,
               }}
             >
               <div
